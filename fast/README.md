@@ -176,6 +176,12 @@ The script rebases in a temp worktree and either creates a new local branch
 changes nothing. Then rebuild and rerun `fast/scripts/test.sh`.
 `master` is only ever fast-forwarded from `upstream/master`; never commit to it.
 
+## UX audit (24 December 2026)
+
+[../docs/ux-audit-2026-12-24.md](../docs/ux-audit-2026-12-24.md) reviews the installer, setup and command line. Until
+they are fixed: setup stops with a `SyntaxError` on an account that has no custom shortcuts yet, and
+`flameshot-fast-setup --undo` restores the whole old `flameshot.ini`, dropping settings changed since.
+
 ## Known limits
 
 * A fresh daemon must be granted the Share dialog once (needs a human).
