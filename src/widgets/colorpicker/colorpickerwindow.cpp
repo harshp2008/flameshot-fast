@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+// The history strip, shade bar and value rows of the Color Picker window.
+
 #include "colorpickerwindow.h"
-#include "utils/ocr.h"
+#include "utils/desktophandoff.h"
 
 #include <QApplication>
 #include <QClipboard>
@@ -124,22 +126,23 @@ ColorPickerWindow::ColorPickerWindow(ColorNames::History* history,
     const QString line = dark ? "#3d3d3d" : "#e3e3e3";
     const QString sub = dark ? "#9a9a9a" : "#767676";
     const QString bar = dark ? "#202020" : "#f3f6f9";
-    setStyleSheet(QStringLiteral(
-                    "ColorPickerWindow { background: %1; }"
-                    "QFrame#row { background: %1; border: 1px solid %2;"
-                    "  border-radius: 6px; }"
-                    "QLabel#rowLabel { color: %3; font-size: 9pt; }"
-                    "QLabel#rowValue { font-size: 11pt; }"
-                    "QFrame#top { background: %4; border: none; }"
-                    "QPushButton#pick { background: %1; border: 1px solid %2;"
-                    "  border-radius: 6px; padding: 6px 14px; }"
-                    "QPushButton#pick:hover { border-color: %3; }"
-                    "QToolButton { border: none; border-radius: 5px;"
-                    "  padding: 5px; }"
-                    "QToolButton:hover { background: %2; }"
-                    "QScrollArea { border: none; background: transparent; }"
-                    "QScrollArea > QWidget > QWidget { background: transparent; }")
-                    .arg(panel, line, sub, bar));
+    setStyleSheet(
+      QStringLiteral(
+        "ColorPickerWindow { background: %1; }"
+        "QFrame#row { background: %1; border: 1px solid %2;"
+        "  border-radius: 6px; }"
+        "QLabel#rowLabel { color: %3; font-size: 9pt; }"
+        "QLabel#rowValue { font-size: 11pt; }"
+        "QFrame#top { background: %4; border: none; }"
+        "QPushButton#pick { background: %1; border: 1px solid %2;"
+        "  border-radius: 6px; padding: 6px 14px; }"
+        "QPushButton#pick:hover { border-color: %3; }"
+        "QToolButton { border: none; border-radius: 5px;"
+        "  padding: 5px; }"
+        "QToolButton:hover { background: %2; }"
+        "QScrollArea { border: none; background: transparent; }"
+        "QScrollArea > QWidget > QWidget { background: transparent; }")
+        .arg(panel, line, sub, bar));
 
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(0, 0, 0, 0);
@@ -150,12 +153,12 @@ ColorPickerWindow::ColorPickerWindow(ColorNames::History* history,
     top->setObjectName("top");
     auto* topLayout = new QHBoxLayout(top);
     topLayout->setContentsMargins(14, 10, 14, 10);
-    auto* pick = new QPushButton(QIcon::fromTheme("color-select"),
-                                 tr("Pick"),
-                                 top);
+    auto* pick =
+      new QPushButton(QIcon::fromTheme("color-select"), tr("Pick"), top);
     pick->setObjectName("pick");
     pick->setCursor(Qt::PointingHandCursor);
-    connect(pick, &QPushButton::clicked, this, &ColorPickerWindow::pickRequested);
+    connect(
+      pick, &QPushButton::clicked, this, &ColorPickerWindow::pickRequested);
     topLayout->addWidget(pick);
 
     auto* scroll = new QScrollArea(top);
@@ -233,10 +236,11 @@ void ColorPickerWindow::rebuildHistory()
         connect(b, &SwatchButton::clicked, this, [this](const QColor& col) {
             setColor(col);
         });
-        connect(b, &SwatchButton::removeRequested, this, [this](const QColor& col) {
-            m_history->remove(col);
-            rebuildHistory();
-        });
+        connect(
+          b, &SwatchButton::removeRequested, this, [this](const QColor& col) {
+              m_history->remove(col);
+              rebuildHistory();
+          });
         m_historyLayout->addWidget(b);
     }
     m_historyLayout->addStretch(1);
@@ -273,7 +277,7 @@ QString ColorPickerWindow::rowValue(const QString& name) const
 
 void ColorPickerWindow::copyText(const QString& text)
 {
-    if (!Ocr::copyTextPersistent(text)) {
+    if (!DesktopHandoff::copyTextPersistent(text)) {
         QApplication::clipboard()->setText(text);
     }
     showBanner(tr("Copied to clipboard"));

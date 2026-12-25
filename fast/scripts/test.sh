@@ -172,13 +172,12 @@ if [ -x "$FS" ] && [ -n "${NODE:-}" ]; then
     }
     fs_size() { python3 -c "
 import struct,sys
-d=open(sys.argv[1],'rb').read(); print(struct.unpack('>II', d[16:24])[0], struct.unpack('>II', d[20:28])[1] if False else struct.unpack('>I', d[20:24])[0])" "$1"; }
+d=open(sys.argv[1],'rb').read(); print(*struct.unpack('>II', d[16:24]))" "$1"; }
     new_cfg() { # use_screencast
         rm -rf "$XDG_CONFIG_HOME"; mkdir -p "$XDG_CONFIG_HOME/flameshot"
         printf '[General]\ndisabledTrayIcon=true\nshowStartupLaunchMessage=false\nuseScreenCastCapture=%s\nallowMultipleGuiInstances=true\n' "$1" >"$INI"
     }
 
-    # A: enabled and working -> the ScreenCast image is what gets saved
     # A0: no saved permission, normal capture: no dialog, ScreenCast not even tried
     new_cfg true; start_mock ok real "$NODE2:0,0,800,800"
     fs_capture

@@ -52,7 +52,6 @@ cleanup() {
     done
     wait 2>/dev/null
     if [[ "$SB" == /tmp/w11c-sandbox.* ]] && [ -d "$SB" ]; then
-        findmnt -T "$SB" >/dev/null 2>&1 # record that it is not a mount point
         if ! findmnt -M "$SB" >/dev/null 2>&1; then
             rm -rf "$SB"
         else

@@ -93,6 +93,7 @@ private slots:
     void onGridSizeChanged(int size);
 
     void startColorGrab();
+    // Copy the selection's recognized text (OCR) and close.
     void copyTextAndClose();
 
 public:

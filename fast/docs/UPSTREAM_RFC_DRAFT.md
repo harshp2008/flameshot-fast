@@ -46,8 +46,8 @@ measured with a standalone script).
 
 ## Detailed design
 
-* `src/utils/screencastgrabber.{h,cpp}`: `ScreenCastGrabber::grab(screens,
-  wanted, options)`.
+* `src/utils/screencastgrabber.{h,cpp}` (with `screencastportal.*` and
+  `screencastpipewire.*`): `ScreenCastGrabber::grab(screens, wanted, options)`.
   * `CreateSession`, `SelectSources(types=monitor, multiple=true,
     persist_mode=2, restore_token)`, `Start`, `OpenPipeWireRemote`, written in
     the same Qt DBus style as `freeDesktopPortal()`; `Response` listeners are

@@ -16,8 +16,8 @@ Remove again with `... | bash -s -- --uninstall`. Read the script first if you l
 Built on Ubuntu 24.04 (amd64, Qt 6.4). Needs GNOME on Wayland for the fast path.
 
 ```bash
-sudo apt install ./flameshot-fast_15.0.0+fast1_amd64.deb    # pulls the dependencies
-flameshot-fast-setup                                         # as YOUR user, once
+sudo apt install ./flameshot-fast_*_amd64.deb    # the .deb from the releases page; pulls dependencies
+flameshot-fast-setup                             # as YOUR user, once
 ```
 
 The package **replaces** the distribution's `flameshot` (Conflicts/Replaces/Provides).
@@ -32,7 +32,7 @@ and `wl-clipboard` (OCR and clipboard persistence).
   color (read from the GTK theme, for example `Yaru-sage`), Flameshot's original purple,
   classic blue, or a hex color you type; Enter leaves it unchanged. Skip the question with
   `--theme theme|default|blue|keep|#rrggbb`.
-* sets three GNOME shortcuts (an existing custom shortcut on the same key is updated):
+* sets four GNOME shortcuts (an existing custom shortcut on the same key is updated):
 
   | Key | Action |
   |---|---|

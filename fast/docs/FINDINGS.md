@@ -146,21 +146,16 @@ Numbers that exist for the fast path:
 
 ## 4. What is not verified
 
-* Image content live (visual check), the first-attempt stream mismatch, mutter's first frame (is it the current
-  picture of an idle screen? does the first buffer carry data or is it empty?
-  the code skips empty/corrupted buffers and waits up to 2.5 s), the laptop
-  panel's stream, the streams of the fractionally scaled virtual displays
-  (position/size as reported, DPR math), the buffer type mutter picks when only
-  MemFd/MemPtr are offered, the sharing indicator disappearing at once.
-* Whether a restore token obtained by `flameshot` (host application, no app id,
-  launched from a terminal or the app grid) is honoured on the next start in
-  this GNOME/portal version. The portal keys permissions by app id; for host
-  apps it can differ by launch context. If it is not, the dialog returns every
-  time and the feature is useless in this setup (the 5-minute back-off limits
-  the damage).
-* Pointer-based monitor choice on Wayland: not available from Qt; unchanged
-  from stock (selector).
-* Multi-monitor `gui` with three real streams (only single-screen offscreen
-  was exercised in the binary test; three-stream reads are tested at the
-  library level with a two-stream mock).
+Updated after the live run of 11 November 2026 (section 3). That run showed
+that three real streams are delivered in one capture and that GNOME honours the
+restore token on a fresh start from the same launcher. Still not verified:
+
+* Image content live (visual check): is each frame correct and current,
+  including the fractionally scaled virtual displays (position/size as
+  reported, DPR math)?
+* The cause of the first attempt's stream mismatch, and of the slow outliers.
+* Which buffer type mutter picks when only MemFd/MemPtr are offered.
+* The sharing indicator disappearing at once.
+* The monitor-selection behaviour, including `screenCastPointerCommand` (the
+  pointer cannot be read from Qt on Wayland; no live result is recorded).
 * X11, KDE, Wlroots portals: not tested.

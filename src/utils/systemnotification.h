@@ -19,6 +19,7 @@ public:
                      const QString& title,
                      const QString& savePath,
                      const int timeout = 5000,
+                     // picture shown next to the text
                      const QString& imagePath = QString());
 
 private:

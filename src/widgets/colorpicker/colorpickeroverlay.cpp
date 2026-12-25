@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+// Painting and input of the magnifier overlay.
+
 #include "colorpickeroverlay.h"
 #include "utils/colornames.h"
 
@@ -34,12 +36,10 @@ QColor ColorPickerOverlay::colorAt(const QPointF& p) const
     if (m_image.isNull() || width() <= 0 || height() <= 0) {
         return QColor();
     }
-    const int x = qBound(0,
-                         int(p.x() * m_image.width() / width()),
-                         m_image.width() - 1);
-    const int y = qBound(0,
-                         int(p.y() * m_image.height() / height()),
-                         m_image.height() - 1);
+    const int x =
+      qBound(0, int(p.x() * m_image.width() / width()), m_image.width() - 1);
+    const int y =
+      qBound(0, int(p.y() * m_image.height() / height()), m_image.height() - 1);
     return QColor(m_image.pixel(x, y));
 }
 
@@ -101,10 +101,8 @@ void ColorPickerOverlay::paintEvent(QPaintEvent*)
     }
     p.restore();
     // the pixel that will be picked
-    const QRectF mid(magnifier.x() + half * cell,
-                     magnifier.y() + half * cell,
-                     cell,
-                     cell);
+    const QRectF mid(
+      magnifier.x() + half * cell, magnifier.y() + half * cell, cell, cell);
     p.setPen(QPen(Qt::black, 2));
     p.drawRect(mid);
     p.setPen(QPen(Qt::white, 1));
@@ -126,8 +124,8 @@ void ColorPickerOverlay::paintEvent(QPaintEvent*)
     const QString hex = ColorNames::hex(color).mid(1);
     const QString name = ColorNames::nameFor(color);
     const QFontMetrics fmBig(big), fmSmall(small);
-    const int textW = qMax(fmBig.horizontalAdvance(hex),
-                           fmSmall.horizontalAdvance(name));
+    const int textW =
+      qMax(fmBig.horizontalAdvance(hex), fmSmall.horizontalAdvance(name));
     const QSize card(10 + 44 + 10 + textW + 14, 62);
     QPoint at(int(m_pos.x()) + 18, int(m_pos.y()) + 18);
     if (at.x() + card.width() > width()) {

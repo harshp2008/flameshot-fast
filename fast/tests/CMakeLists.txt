@@ -1,5 +1,6 @@
-# Standalone test project: compiles the ScreenCast grabber sources directly so
-# the tests do not need the rest of Flameshot. Built by fast/scripts/test.sh.
+# Standalone test project: compiles the ScreenCast and color-name sources
+# directly so the tests do not need the rest of Flameshot. Built by
+# fast/scripts/test.sh.
 cmake_minimum_required(VERSION 3.22)
 project(flameshot_fast_tests CXX)
 
@@ -16,6 +17,10 @@ set(SRC ${CMAKE_CURRENT_LIST_DIR}/../../src/utils)
 add_library(screencast_under_test STATIC
     ${SRC}/screencastgrabber.cpp
     ${SRC}/screencastgrabber.h
+    ${SRC}/screencastportal.cpp
+    ${SRC}/screencastportal.h
+    ${SRC}/screencastpipewire.cpp
+    ${SRC}/screencastpipewire.h
     ${SRC}/request.cpp
     ${SRC}/request.h
     ${SRC}/colornames.cpp

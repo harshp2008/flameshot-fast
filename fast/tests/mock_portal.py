@@ -4,7 +4,7 @@
 Runs on a PRIVATE session bus only (DBUS_SESSION_BUS_ADDRESS). Behaviour:
 
   MOCK_MODE   ok | cancel | hang | nostream | mismatch | badver
-  MOCK_PW     real | silent | dead | error      (what OpenPipeWireRemote gives)
+  MOCK_PW     real | silent | error             (what OpenPipeWireRemote gives)
   MOCK_STREAMS  "node:x,y,w,h;node:x,y,w,h"     streams reported by Start
   MOCK_PW_SOCKET  path of the private PipeWire socket (MOCK_PW=real)
   MOCK_LOG    file that receives one line per call
@@ -14,7 +14,6 @@ Runs on a PRIVATE session bus only (DBUS_SESSION_BUS_ADDRESS). Behaviour:
 import os
 import socket
 import struct
-import sys
 import zlib
 
 import gi
@@ -162,10 +161,7 @@ def on_call(c, sender, path, iface, method, params, inv):
             mine = s
         else:
             mine, peer = socket.socketpair(socket.AF_UNIX, socket.SOCK_STREAM)
-            if PW == "dead":
-                peer.close()
-            else:
-                KEEP.append(peer)
+            KEEP.append(peer)
         # the fd list takes ownership of the descriptor
         fdl = Gio.UnixFDList.new_from_array([mine.detach()])
         inv.return_value_with_unix_fd_list(GLib.Variant("(h)", (0,)), fdl)

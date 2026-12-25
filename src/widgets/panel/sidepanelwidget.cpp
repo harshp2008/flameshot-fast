@@ -4,7 +4,7 @@
 #include "sidepanelwidget.h"
 #include "utils/colorutils.h"
 #include "utils/confighandler.h"
-#include "utils/ocr.h"
+#include "utils/desktophandoff.h"
 #include "utils/pathinfo.h"
 #include "widgets/panel/colorgrabwidget.h"
 #include "widgets/panel/utilitypanel.h"
@@ -185,7 +185,7 @@ void SidePanelWidget::onColorGrabFinished()
     emit colorChanged(m_color);
     if (ConfigHandler().copyGrabbedColor()) {
         const QString hex = m_color.name(QColor::HexRgb);
-        if (!Ocr::copyTextPersistent(hex)) {
+        if (!DesktopHandoff::copyTextPersistent(hex)) {
             QApplication::clipboard()->setText(hex);
         }
         emit colorGrabCopied(hex);

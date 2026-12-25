@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+// Color names, text formats, shades and the picked-color history file.
+
 #include "colornames.h"
 
 #include <QDir>
@@ -20,6 +22,7 @@ struct Named
 };
 
 // A modest table of everyday color names; the nearest one (in CIE Lab) wins.
+// clang-format off
 const Named kNames[] = {
     { "Black", 0x000000 },       { "Charcoal", 0x36454f },
     { "Dark gray", 0x505050 },   { "Gray", 0x808080 },
@@ -54,6 +57,7 @@ const Named kNames[] = {
     { "Lavender", 0xe6e6fa },    { "Lilac", 0xc8a2c8 },
     { "Orchid", 0xda70d6 },      { "Magenta", 0xff00ff },
 };
+// clang-format on
 
 struct Lab
 {
@@ -156,7 +160,8 @@ QList<QColor> ColorNames::shades(const QColor& color, int count)
     const int mid = count / 2;
     for (int i = 0; i < count; ++i) {
         const float step = (mid - i) * 0.12f;
-        out << QColor::fromHslF(h < 0 ? 0 : h, s, qBound(0.04f, l + step, 0.96f));
+        out << QColor::fromHslF(
+          h < 0 ? 0 : h, s, qBound(0.04f, l + step, 0.96f));
     }
     out[mid] = color;
     return out;

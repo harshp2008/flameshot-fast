@@ -5,10 +5,10 @@
 #include "core/flameshotdaemon.h"
 #include "utils/abstractlogger.h"
 #include "utils/confighandler.h"
+#include "utils/desktophandoff.h"
 #include "utils/desktopinfo.h"
 #include "utils/filenamehandler.h"
 #include "utils/globalvalues.h"
-#include "utils/ocr.h"
 #include "utils/systemnotification.h"
 
 #include <QByteArray>
@@ -341,7 +341,7 @@ private:
                 guard->close();
             // Notify only after the fullscreen window is gone: GNOME Shell
             // keeps banners in the drawer while the monitor is fullscreen.
-            Ocr::pause(350);
+            DesktopHandoff::pause(350);
             QString preview;
             if (!image.isNull()) {
                 const QString dir = QStandardPaths::writableLocation(
@@ -386,7 +386,7 @@ private:
               QString(),
               6000,
               preview);
-            Ocr::pause(200);
+            DesktopHandoff::pause(200);
         });
     }
 

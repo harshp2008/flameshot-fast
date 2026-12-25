@@ -54,7 +54,10 @@ private:
     QPixmap windowsScreenshot(int wid);
     QPixmap x11LegacyScreenshot();
     QPixmap unixScreenshot(bool& ok);
+    // Defined in screengrabberscreencast.cpp.
+    // Fills m_screenCastShots; false means: use the regular capture path.
     bool tryScreenCast(int preSelectedMonitor);
+    // Monitor under the mouse pointer, or -1 when it cannot be told.
     int pointerMonitor();
 
     DesktopInfo m_info;

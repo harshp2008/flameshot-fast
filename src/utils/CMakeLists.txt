@@ -14,12 +14,14 @@ target_sources(
   PRIVATE abstractlogger.cpp
           filenamehandler.cpp
           screengrabber.cpp
+          screengrabberscreencast.cpp
           monitorpreview.cpp
           confighandler.cpp
           systemnotification.cpp
           valuehandler.cpp
           screenshotsaver.cpp
           ocr.cpp
+          desktophandoff.cpp
           globalvalues.cpp
           desktopfileparse.cpp
           desktopinfo.cpp
@@ -37,6 +39,10 @@ target_sources(
           request.cpp
           screencastgrabber.h
           screencastgrabber.cpp
+          screencastportal.h
+          screencastportal.cpp
+          screencastpipewire.h
+          screencastpipewire.cpp
 )
 ENDIF()
 

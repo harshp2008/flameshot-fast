@@ -12,6 +12,8 @@ Does, for the current user only:
                       Super+Shift+G   color picker (magnifier, copies the color)
     An existing custom shortcut on the same key is updated, not duplicated.
   * installs spawn-at (pointer query, GNOME extension) if it is missing
+--theme sets the toolbar color without asking (theme | default | blue | keep |
+#rrggbb); without it the question is asked on a terminal.
 Everything changed is recorded in ~/.local/share/flameshot-fast/backup.json;
 `--undo` restores it.
 """
@@ -32,18 +34,22 @@ BACKUP = os.path.join(STATE, "backup.json")
 
 
 def gs(*args):
+    """Runs gsettings and returns its output."""
     return subprocess.check_output(["gsettings", *args], text=True, stderr=subprocess.DEVNULL).strip()
 
 
 def gs_get_list(schema, key):
+    """A gsettings list value as a Python list."""
     return ast.literal_eval(gs("get", schema, key))
 
 
 def custom_path_schema(p):
+    """schema:path argument of one custom shortcut."""
     return f"{S}.custom-keybinding:{p}"
 
 
 def load_backup():
+    """What earlier runs recorded for --undo, or {}."""
     try:
         with open(BACKUP) as f:
             return json.load(f)
@@ -52,12 +58,14 @@ def load_backup():
 
 
 def save_backup(b):
+    """Writes the --undo record."""
     os.makedirs(STATE, exist_ok=True)
     with open(BACKUP, "w") as f:
         json.dump(b, f, indent=1)
 
 
 def set_ini(path, kv):
+    """Sets keys in flameshot.ini's [General], keeping every other line."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     lines = open(path).read().splitlines() if os.path.exists(path) else []
     if not any(l.strip() == "[General]" for l in lines):
@@ -108,6 +116,7 @@ def detect_theme_color():
 
 
 def valid_hex(text):
+    """True for '#rrggbb'."""
     return len(text) == 7 and text[0] == "#" and all(c in "0123456789abcdefABCDEF" for c in text[1:])
 
 
@@ -165,6 +174,7 @@ def choose_theme(a):
 
 
 def setup(a):
+    """Config keys, spawn-at and shortcuts, recording what changed."""
     backup = load_backup()
     backup.setdefault("time", time.strftime("%F %T"))
 
@@ -241,6 +251,7 @@ def setup(a):
 
 
 def undo(a):
+    """Restores the shortcuts and config recorded by setup()."""
     backup = load_backup()
     if not backup:
         print("nothing to undo")
@@ -258,9 +269,9 @@ def undo(a):
             gs("set", k, "command", ast.literal_eval(info["command"]))
     if backup.get("shortcuts"):
         gs("set", S, "custom-keybindings", str(paths))
+    # written by the fast1 release, which bound Shift+Print
     if "gnome_screenshot_binding" in backup:
         gs("set", "org.gnome.shell.keybindings", "screenshot", backup["gnome_screenshot_binding"])
-    ini = a.config_dir and os.path.join(a.config_dir, "flameshot.ini")
     if backup.get("ini_backup"):
         shutil.copy(backup["ini_backup"], backup["ini_backup"][: -len(".before-flameshot-fast")])
     elif backup.get("ini_created") and os.path.exists(backup["ini_created"]):
@@ -270,6 +281,7 @@ def undo(a):
 
 
 def main():
+    """Command line entry point."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--undo", action="store_true")
     ap.add_argument("--launcher", default="/usr/bin/flameshot-fast-launch")

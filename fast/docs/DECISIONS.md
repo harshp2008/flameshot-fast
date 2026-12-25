@@ -62,6 +62,8 @@ was available to ask.
     needs a human and the owner was away. No restore token existed, so no live
     ScreenCast benchmark was run. Only a no-dialog probe (CreateSession +
     SelectSources + Close on the real portal) was made. See TODO_FOR_HARSH.md.
+    *Later the same day Harsh did the first live run and benchmark; see
+    FINDINGS.md section 3.*
 
 14. **Offline tests use a private bus without service directories** (so the real
     xdg-desktop-portal cannot be bus-activated), a private PipeWire daemon

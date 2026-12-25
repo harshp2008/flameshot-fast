@@ -1,19 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2017-2019 Alejandro Sirgo Rica & Contributors
 
+// Runs tesseract on a capture and tells the user what was recognized.
+
 #include "ocr.h"
 #include "utils/abstractlogger.h"
 #include "utils/confighandler.h"
+#include "utils/desktophandoff.h"
 #include "utils/systemnotification.h"
 
 #include <QBuffer>
-#include <QElapsedTimer>
-#include <QEventLoop>
 #include <QProcess>
 #include <QRegularExpression>
-#include <QStandardPaths>
-#include <QThread>
-#include <QTimer>
 #include <QWidget>
 
 QString Ocr::tidy(const QString& raw)
@@ -61,47 +59,6 @@ QString Ocr::recognize(const QPixmap& image, QString& error)
     return tidy(QString::fromUtf8(tesseract.readAllStandardOutput()));
 }
 
-bool Ocr::copyTextPersistent(const QString& text)
-{
-    if (qEnvironmentVariableIsEmpty("WAYLAND_DISPLAY")) {
-        return false;
-    }
-    const QString program =
-      QStandardPaths::findExecutable(QStringLiteral("wl-copy"));
-    if (program.isEmpty()) {
-        return false;
-    }
-    QProcess wlCopy;
-    wlCopy.start(program, {});
-    if (!wlCopy.waitForStarted(2000)) {
-        return false;
-    }
-    wlCopy.write(text.toUtf8());
-    wlCopy.closeWriteChannel();
-    // wl-copy forks into the background after reading stdin and the foreground
-    // process exits
-    if (!wlCopy.waitForFinished(3000)) {
-        wlCopy.kill();
-        return false;
-    }
-    return wlCopy.exitStatus() == QProcess::NormalExit &&
-           wlCopy.exitCode() == 0;
-}
-
-void Ocr::pause(int ms)
-{
-    QElapsedTimer elapsed;
-    elapsed.start();
-    QEventLoop loop;
-    QTimer::singleShot(ms, &loop, &QEventLoop::quit);
-    loop.exec();
-    // The loop returns at once when the application is already quitting;
-    // still give the compositor / notification daemon the time.
-    if (elapsed.elapsed() < ms) {
-        QThread::msleep(ms - elapsed.elapsed());
-    }
-}
-
 QString Ocr::recognizeWithNotification(const QPixmap& image,
                                        QWidget* hideBeforeNotify)
 {
@@ -115,7 +72,7 @@ QString Ocr::recognizeWithNotification(const QPixmap& image,
         // GNOME Shell keeps banners in the drawer while the primary monitor
         // has a fullscreen window, so hide the capture window first.
         hideBeforeNotify->hide();
-        pause(300);
+        DesktopHandoff::pause(300);
     }
     SystemNotification notification;
     if (text.isEmpty()) {
@@ -133,7 +90,8 @@ QString Ocr::recognizeWithNotification(const QPixmap& image,
     }
     notification.sendMessage(
       preview, QObject::tr("Text Copied!"), QString(), 6000);
-    pause(150); // let the asynchronous D-Bus call leave before we exit
+    DesktopHandoff::pause(
+      150); // let the asynchronous D-Bus call leave before we exit
     AbstractLogger::info(AbstractLogger::Stderr | AbstractLogger::LogFile)
       << QObject::tr("OCR text copied to clipboard (%1 characters)")
            .arg(text.size());

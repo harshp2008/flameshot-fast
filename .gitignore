@@ -87,3 +87,6 @@ result-*
 /dist/
 /fast/out/
 /build-tests/
+__pycache__/
+# a script, not a build output (the *build-* rule above would swallow it)
+!/fast/packaging/build-deb.sh

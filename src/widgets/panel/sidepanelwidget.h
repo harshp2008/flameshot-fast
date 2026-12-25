@@ -30,6 +30,7 @@ public:
 
 signals:
     void colorChanged(const QColor& color);
+    // A grabbed color was also put on the clipboard.
     void colorGrabCopied(const QString& hex);
     void toolSizeChanged(int size);
     void togglePanel();
