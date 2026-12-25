@@ -39,6 +39,8 @@ target_sources(
           screencastgrabber.cpp
           screencastportal.h
           screencastportal.cpp
+          screencastpipewire.h
+          screencastpipewire.cpp
 )
 ENDIF()
 

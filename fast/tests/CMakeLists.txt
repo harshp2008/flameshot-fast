@@ -18,6 +18,8 @@ add_library(screencast_under_test STATIC
     ${SRC}/screencastgrabber.h
     ${SRC}/screencastportal.cpp
     ${SRC}/screencastportal.h
+    ${SRC}/screencastpipewire.cpp
+    ${SRC}/screencastpipewire.h
     ${SRC}/request.cpp
     ${SRC}/request.h
     ${SRC}/colornames.cpp
