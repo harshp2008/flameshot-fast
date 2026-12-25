@@ -1,38 +1,39 @@
-# Publishing (nothing here has been run)
+# Publishing
 
-Everything below is for you to run later. Nothing was pushed, forked or opened.
-Commits are local on `screencast-capture`.
+## Done so far
 
-## 0. Look before you push
+* The fork is on GitHub: `harshp2008/flameshot-fast` (`origin`), with
+  `screencast-capture` pushed.
+* Releases `v15.0.0-fast1` and `v15.0.0-fast2` are published (11 November 2026),
+  the latest with a `.deb` and `SHA256SUMS`. `fast/packaging/install.sh` installs
+  from there.
+* Nothing has been opened on `flameshot-org/flameshot`.
 
-```bash
-cd "/home/harsh/Documents/GITHUB PROJECTS/flameshot-fast"
-git status
-git log --oneline v15.0.0..screencast-capture
-git remote -v        # origin = your fork, upstream = flameshot-org/flameshot
-```
-
-## 1. Push your fork (origin already points at harshp2008/flameshot-fast)
-
-The fork must exist on GitHub first (github.com/flameshot-org/flameshot ->
-Fork, name it `flameshot-fast`), or with the CLI:
-
-```bash
-gh repo fork flameshot-org/flameshot --clone=false --fork-name flameshot-fast
-```
-
-Then:
-
-```bash
-git push -u origin screencast-capture
-git push origin --tags         # only if you want the upstream tags on the fork
-```
+GitHub's default branch is still `master` (the upstream mirror), so the front
+page shows upstream's README until the default is changed to
+`screencast-capture`.
 
 `master` stays a mirror: `git fetch upstream && git checkout master && git merge --ff-only upstream/master && git push origin master`.
 
-## 2. Ask upstream before sending code (their process)
+## A new release
 
-Flameshot wants an RFC for substantial changes (docs/RFC.md) and prefers
+1. Set the package revision (`FASTREV`, default in `fast/packaging/build-deb.sh`).
+2. Build and test: `fast/scripts/build.sh && fast/scripts/test.sh`.
+3. `fast/packaging/build-deb.sh` writes the `.deb` into `fast/out/dist/`. It
+   bundles `~/.local/bin/spawn-at` when present (`--spawn-at PATH` to override).
+4. Publish it with its checksum file, which the installer requires:
+
+```bash
+cd fast/out/dist
+sha256sum flameshot-fast_*.deb > SHA256SUMS
+gh release create v15.0.0-fastN flameshot-fast_15.0.0+fastN_amd64.deb SHA256SUMS \
+   --repo harshp2008/flameshot-fast --target screencast-capture \
+   --title "flameshot-fast 15.0.0+fastN"
+```
+
+## Ask upstream before sending code (their process)
+
+Flameshot wants an RFC for substantial changes (`docs/RFC.md`) and prefers
 talking first (Matrix space or GitHub Discussions). Suggested order:
 
 1. Open a Discussion with the text of `fast/docs/UPSTREAM_RFC_DRAFT.md`
@@ -41,7 +42,6 @@ talking first (Matrix space or GitHub Discussions). Suggested order:
    adds `docs/RFC/0000-screencast-capture.md` (copy the draft).
 
 ```bash
-gh api -X GET repos/flameshot-org/flameshot/discussions 2>/dev/null | head   # not required
 gh discussion create --repo flameshot-org/flameshot \
    --title "Optional ScreenCast-portal capture backend (per-monitor, ~0.15 s on multi-monitor GNOME)" \
    --body-file fast/docs/UPSTREAM_RFC_DRAFT.md
@@ -50,29 +50,18 @@ gh discussion create --repo flameshot-org/flameshot \
 (`gh discussion` may need the `gh-discussion` extension; otherwise paste the
 text in the web UI under Discussions -> New -> Ideas.)
 
-## 3. Only if an RFC is accepted: a code PR
+## Only if an RFC is accepted: a code PR
 
 Upstream wants one change per branch, clean history, formatted with
-clang-format. The code commits are separable from the `fast/` files:
+clang-format 18. The capture backend is these files; take them from
+`screencast-capture` (not the history, which mixes in the fork's other
+features):
 
-```bash
-git checkout -b screencast-upstream v15.0.0     # or the current upstream/master
-git cherry-pick 1dd28d9b 621b9cf8 fd430793 6500f73b   # code only (verify hashes with git log)
-clang-format-18 -i $(git diff --name-only HEAD~4 | grep -E '\.(cpp|h)$')
-git push -u origin screencast-upstream
-gh pr create --repo flameshot-org/flameshot --base master \
-   --head harshp2008:screencast-upstream \
-   --title "Add optional ScreenCast portal capture backend" \
-   --body-file fast/docs/UPSTREAM_RFC_DRAFT.md
-```
+* new: `src/utils/screencast{grabber,portal,pipewire}.{h,cpp}`,
+  `src/utils/screengrabberscreencast.cpp`
+* parts of: `src/utils/screengrabber.{h,cpp}`, `src/utils/confighandler.{h,cpp}`
+  (the `useScreenCastCapture` and `screenCast*` keys), `CMakeLists.txt`,
+  `src/CMakeLists.txt`, `src/utils/CMakeLists.txt`
 
 Open it ready for review (no `--draft`). Do not add a Co-Authored-By trailer
-or a generated-by line. Use `git log` to check the commit hashes above; they
-change if you rebase.
-
-## 4. Releases of your fork (optional)
-
-```bash
-git tag -a fast-v15.0.0-1 -m "flameshot-fast 15.0.0 + ScreenCast backend"
-git push origin fast-v15.0.0-1
-```
+or a generated-by line.

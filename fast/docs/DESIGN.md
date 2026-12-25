@@ -38,10 +38,13 @@ All the choosing logic already lives in `ScreenGrabber`, and everything
 downstream of `unixScreenshot()` only needs a pixmap per screen. So:
 
 * New, self-contained `src/utils/screencastgrabber.{h,cpp}`: one class
-  `ScreenCastGrabber`, plus two pure helpers (`matchStreamsToScreens`,
-  `imageFromBuffer`) so they can be unit tested without a session.
+  `ScreenCastGrabber`, plus pure helpers (`matchStreamsToScreens`,
+  `imageFromBuffer`, `parsePointer`, `monitorAt`) so they can be unit tested
+  without a session. Its D-Bus side is in `screencastportal.{h,cpp}` and its
+  PipeWire side in `screencastpipewire.{h,cpp}`.
 * `ScreenGrabber` gets one private member, `QHash<int, QPixmap> m_screenCastShots`
-  (screen index -> pixmap) and one private method `tryScreenCast(int preSelected)`.
+  (screen index -> pixmap) and two private methods, `tryScreenCast()` and
+  `pointerMonitor()`, both defined in `src/utils/screengrabberscreencast.cpp`.
 * In `grabEntireDesktop()` (Unix branch) the call `unixScreenshot(ok)` becomes
   "if `tryScreenCast()` succeeded use an empty full pixmap, else `unixScreenshot()`".
 * `cropToMonitor()` starts with: "if a ScreenCast image exists for this monitor
@@ -106,15 +109,19 @@ slowed by repeated timeouts or repeated dialogs.
 
 * Keys (Unix only, not in the settings dialog): `useScreenCastCapture`
   (bool, default **false**), `screenCastEmbedCursor` (bool, default false),
-  `screenCastRestoreToken` (string, written by the backend only).
+  `screenCastPointerCommand` and `screenCastShowMonitorSelector` (monitor choice),
+  `screenCastRestoreToken` (written by the backend only: one token per launcher
+  and monitor layout, `launcher|layout|token;...`).
 * CMake: `option(USE_SCREENCAST ... ON)`, `pkg_check_modules(PIPEWIRE libpipewire-0.3)`;
   when missing or non-Unix the feature is `#ifdef`ed out and the key is still
   accepted (so a shared config does not become invalid).
 
 ### 3.8 Rebase cost
 
-Touched upstream files: `screengrabber.{h,cpp}` (about 110 added lines, most of
-them the self-contained `tryScreenCast()`),
-`confighandler.{h,cpp}` (3 option lines + getters), `CMakeLists.txt` /
-`src/CMakeLists.txt` / `src/utils/CMakeLists.txt` (a few lines). Everything else
-is new files or under `fast/`.
+For the capture backend, the touched upstream files are `screengrabber.{h,cpp}`
+(a few lines; the logic is in the new `screengrabberscreencast.cpp`),
+`confighandler.{h,cpp}` (option lines and getters) and the `CMakeLists.txt`
+files. The whole fork (with OCR, the color picker and notifications) changes 22
+upstream files, 308 lines added and 15 removed against v15.0.0
+(`git diff v15.0.0 --diff-filter=M --stat`). Everything else is new files or
+under `fast/`; [ARCHITECTURE.md](ARCHITECTURE.md) lists where.
