@@ -11,7 +11,6 @@
 class QLabel;
 class QHBoxLayout;
 class QTimer;
-class QVBoxLayout;
 
 /// A round color button of the history strip
 class SwatchButton : public QWidget
