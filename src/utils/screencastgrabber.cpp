@@ -34,15 +34,6 @@ ScreenCastGrabber::ScreenCastGrabber(QObject* parent)
   : QObject(parent)
 {}
 
-bool ScreenCastGrabber::compiledIn()
-{
-#ifdef FLAMESHOT_HAVE_PIPEWIRE
-    return true;
-#else
-    return false;
-#endif
-}
-
 // ---------------------------------------------------------------------------
 // Pure helpers
 // ---------------------------------------------------------------------------

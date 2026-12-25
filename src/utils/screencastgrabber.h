@@ -70,9 +70,6 @@ public:
 
     explicit ScreenCastGrabber(QObject* parent = nullptr);
 
-    /// True when Flameshot was built with libpipewire support
-    static bool compiledIn();
-
     /**
      * Grab the screens `wanted` (indices into `screenGeometries`, the logical
      * QScreen geometries in the order of QGuiApplication::screens()).
