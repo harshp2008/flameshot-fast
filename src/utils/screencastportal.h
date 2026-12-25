@@ -45,6 +45,7 @@ PortalResponse callRequest(const QString& method,
 struct SessionGuard
 {
     QString handle;
+    /// Ends the session now (stops screen sharing).
     void close()
     {
         if (handle.isEmpty()) {

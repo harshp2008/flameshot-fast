@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2017-2019 Alejandro Sirgo Rica & Contributors
 
+// Runs tesseract on a capture and tells the user what was recognized.
+
 #include "ocr.h"
 #include "utils/abstractlogger.h"
 #include "utils/confighandler.h"

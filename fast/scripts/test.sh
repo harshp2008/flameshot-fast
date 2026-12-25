@@ -178,7 +178,6 @@ d=open(sys.argv[1],'rb').read(); print(*struct.unpack('>II', d[16:24]))" "$1"; }
         printf '[General]\ndisabledTrayIcon=true\nshowStartupLaunchMessage=false\nuseScreenCastCapture=%s\nallowMultipleGuiInstances=true\n' "$1" >"$INI"
     }
 
-    # A: enabled and working -> the ScreenCast image is what gets saved
     # A0: no saved permission, normal capture: no dialog, ScreenCast not even tried
     new_cfg true; start_mock ok real "$NODE2:0,0,800,800"
     fs_capture

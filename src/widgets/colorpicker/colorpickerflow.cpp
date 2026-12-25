@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+// Ties the color picker together: grab the monitor, show the overlay, copy the
+// picked color and show the history window.
+
 #include "colorpickerflow.h"
 #include "colorpickeroverlay.h"
 #include "colorpickerwindow.h"
@@ -21,6 +24,7 @@
 
 namespace {
 
+/// One `flameshot color` run: owns the history, the window and the overlay.
 class ColorPickerFlow : public QObject
 {
 public:

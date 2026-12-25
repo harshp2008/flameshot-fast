@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2017-2019 Alejandro Sirgo Rica & Contributors
 
+// The ScreenCast capture itself: portal session, stream-to-monitor matching and
+// frame conversion. D-Bus details are in screencastportal.cpp, PipeWire details
+// in screencastpipewire.cpp.
+
 #include "screencastgrabber.h"
 
 #include <QRegularExpression>

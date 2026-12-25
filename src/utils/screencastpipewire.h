@@ -22,6 +22,7 @@
 class PwCapture
 {
 public:
+    /// State of one monitor's stream and the frame read from it.
     struct Slot
     {
         PwCapture* owner = nullptr;
@@ -47,14 +48,17 @@ public:
 
     ~PwCapture() { teardown(); }
 
+    /// Queues the node to read for `screenIndex`; call before run().
     void addStream(int screenIndex, quint32 nodeId);
 
     /// Takes ownership of `fd`. Returns an error string, empty on success
     /// (per-stream errors stay in the slots).
     QString run(int fd, int timeoutMs);
 
+    /// The queued streams with their frames or errors, after run().
     const std::vector<std::unique_ptr<Slot>>& streamSlots() const;
 
+    /// Stops waiting once every stream has a frame or an error.
     void check();
 
 private:

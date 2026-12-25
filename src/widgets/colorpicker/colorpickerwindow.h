@@ -22,7 +22,9 @@ public:
     QColor color() const { return m_color; }
 
 signals:
+    /// Show this color.
     void clicked(const QColor& color);
+    /// Forget this color (context menu).
     void removeRequested(const QColor& color);
 
 protected:
@@ -67,11 +69,13 @@ public:
     void setColor(const QColor& color, const QString& copiedText = QString());
     /// Puts text on the clipboard and shows "Copied to clipboard"
     void copyText(const QString& text);
+    /// Recreates the swatch strip after the history changed.
     void rebuildHistory();
     /// Value shown in the row `name` ("hex", "rgb", "hsl", "hsv")
     QString rowValue(const QString& name) const;
 
 signals:
+    /// The Pick button: start another pick.
     void pickRequested();
 
 protected:

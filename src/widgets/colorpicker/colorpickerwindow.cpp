@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+// The history strip, shade bar and value rows of the Color Picker window.
+
 #include "colorpickerwindow.h"
 #include "utils/desktophandoff.h"
 

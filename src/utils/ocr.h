@@ -10,7 +10,7 @@ class QWidget;
 
 /**
  * Text recognition through the `tesseract` command line tool (not linked, so
- * Flameshot only needs it when the `ocr` subcommand is used).
+ * Flameshot only needs it for `flameshot ocr` and the copy-text shortcut).
  */
 namespace Ocr {
 

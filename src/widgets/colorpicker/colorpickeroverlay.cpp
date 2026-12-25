@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+// Painting and input of the magnifier overlay.
+
 #include "colorpickeroverlay.h"
 #include "utils/colornames.h"
 

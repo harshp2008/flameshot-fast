@@ -58,6 +58,7 @@ QString layoutSignature()
     return parts.join(QLatin1Char(','));
 }
 
+// Parses the screenCastRestoreToken config value.
 QMap<QString, QString> loadTokens(const QString& raw)
 {
     QMap<QString, QString> tokens; // "launcher|layout" -> token
@@ -71,6 +72,7 @@ QMap<QString, QString> loadTokens(const QString& raw)
     return tokens;
 }
 
+// Formats the config value back, keeping at most 8 entries.
 QString saveTokens(QMap<QString, QString> tokens)
 {
     while (tokens.size() > 8) {
@@ -83,6 +85,7 @@ QString saveTokens(QMap<QString, QString> tokens)
     return out.join(QLatin1Char(';'));
 }
 
+// Milliseconds since the first call, for the retry delay.
 qint64 monotonicMs()
 {
     static QElapsedTimer timer = []() {

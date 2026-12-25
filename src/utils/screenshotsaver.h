@@ -14,7 +14,8 @@ bool saveToFilesystem(const QPixmap& capture,
 QString ShowSaveFileDialog(const QString& title, const QString& directory);
 void saveToClipboardMime(const QPixmap& capture, const QString& imageType);
 void saveToClipboard(const QPixmap& capture);
-// GNOME Wayland: keeps the widget alive until clipboard data is fetched
+// GNOME Wayland: keeps the widget alive until clipboard data is fetched.
+// A non-empty `text` is put on the clipboard instead of the image.
 bool saveToClipboardGnomeWorkaround(const QPixmap& pixmap,
                                     QWidget* keepAlive,
                                     const QString& text = QString());

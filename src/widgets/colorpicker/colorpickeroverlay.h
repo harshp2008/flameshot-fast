@@ -23,11 +23,13 @@ public:
 
     /// Color of the pixel under logical widget position `p`
     QColor colorAt(const QPointF& p) const;
-    /// Moves the probe without a mouse (used by tests)
+    /// Moves the probe without a mouse (start position and tests)
     void setProbe(const QPointF& p);
 
 signals:
+    /// The user chose this pixel's color.
     void picked(const QColor& color);
+    /// The user left without choosing.
     void cancelled();
 
 protected:

@@ -33,9 +33,11 @@ class History
 public:
     /// `path` empty = the default file. Tests pass their own.
     explicit History(const QString& path = QString());
+    /// Newest first.
     QList<QColor> colors() const { return m_colors; }
     /// Moves/adds the color to the front; keeps at most `maxEntries`.
     void add(const QColor& color);
+    /// Deletes the color from the history file.
     void remove(const QColor& color);
 
 private:

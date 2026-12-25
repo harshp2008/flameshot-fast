@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+// Color names, text formats, shades and the picked-color history file.
+
 #include "colornames.h"
 
 #include <QDir>

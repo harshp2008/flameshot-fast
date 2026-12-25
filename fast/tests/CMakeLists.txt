@@ -1,5 +1,6 @@
-# Standalone test project: compiles the ScreenCast grabber sources directly so
-# the tests do not need the rest of Flameshot. Built by fast/scripts/test.sh.
+# Standalone test project: compiles the ScreenCast and color-name sources
+# directly so the tests do not need the rest of Flameshot. Built by
+# fast/scripts/test.sh.
 cmake_minimum_required(VERSION 3.22)
 project(flameshot_fast_tests CXX)
 
