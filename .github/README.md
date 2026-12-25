@@ -5,7 +5,7 @@ the **ScreenCast portal + PipeWire** as an in-memory image, instead of asking th
 Screenshot portal for a PNG of the whole desktop.
 
 Everything specific to this fork lives under `fast/` or in the small set of
-files listed in [docs/DESIGN.md](docs/DESIGN.md) (section 3.8). The branch is
+files listed in [fast/docs/DESIGN.md](../fast/docs/DESIGN.md) (section 3.8). The branch is
 `screencast-capture`; `master` is a clean mirror of upstream.
 
 ## Why
@@ -13,7 +13,7 @@ files listed in [docs/DESIGN.md](docs/DESIGN.md) (section 3.8). The branch is
 On GNOME/Wayland the Screenshot portal renders the **whole stage** as one PNG at
 the largest monitor scale, single threaded. With a laptop panel plus two virtual
 displays (4320x1080 logical, 10800x2700 px) that is 29 MP and takes 9 to 25 s;
-see [docs/FINDINGS.md](docs/FINDINGS.md) for the numbers. The ScreenCast portal
+see [fast/docs/FINDINGS.md](../fast/docs/FINDINGS.md) for the numbers. The ScreenCast portal
 hands out per-monitor frames; a remembered permission makes the handshake about
 10 ms and the first frame about 0.1 to 0.2 s (measured with a standalone
 script, see FINDINGS for what is and is not verified here).
@@ -21,7 +21,7 @@ script, see FINDINGS for what is and is not verified here).
 ## Install on another computer
 
 One line: `curl -fsSL https://raw.githubusercontent.com/harshp2008/flameshot-fast/screencast-capture/fast/packaging/install.sh | bash`.
-Or see [docs/INSTALL.md](docs/INSTALL.md): a `.deb` (`fast/packaging/build-deb.sh`) plus
+Or see [fast/docs/INSTALL.md](../fast/docs/INSTALL.md): a `.deb` (`fast/packaging/build-deb.sh`) plus
 `flameshot-fast-setup`, which installs the shortcuts. Quick local use follows.
 
 ## Use
@@ -52,7 +52,7 @@ Or see [docs/INSTALL.md](docs/INSTALL.md): a `.deb` (`fast/packaging/build-deb.s
 
    `screenCastRestoreToken` is written by Flameshot itself; do not edit it.
    To try it without touching your real config, point `XDG_CONFIG_HOME` at a
-   temp directory (see [docs/TODO_FOR_HARSH.md](docs/TODO_FOR_HARSH.md) for the exact
+   temp directory (see [fast/docs/TODO_FOR_HARSH.md](../fast/docs/TODO_FOR_HARSH.md) for the exact
    first-run steps).
 
 4. One-time setup (needs you): a normal capture **never** opens the permission
@@ -178,7 +178,7 @@ changes nothing. Then rebuild and rerun `fast/scripts/test.sh`.
 
 ## UX audit (24 December 2026)
 
-[docs/ux-audit-2026-12-24.md](docs/ux-audit-2026-12-24.md) reviews the installer, setup and command line. Until
+[fast/docs/ux-audit-2026-12-24.md](../fast/docs/ux-audit-2026-12-24.md) reviews the installer, setup and command line. Until
 they are fixed: setup stops with a `SyntaxError` on an account that has no custom shortcuts yet, and
 `flameshot-fast-setup --undo` restores the whole old `flameshot.ini`, dropping settings changed since.
 

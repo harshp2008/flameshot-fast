@@ -39,7 +39,7 @@ else
     echo "warning: spawn-at not found at $SPAWN_AT; package built without it" >&2
 fi
 install -Dm644 fast/docs/INSTALL.md "$STAGE/usr/share/doc/flameshot-fast/INSTALL.md"
-install -Dm644 fast/README.md       "$STAGE/usr/share/doc/flameshot-fast/README.md"
+install -Dm644 .github/README.md    "$STAGE/usr/share/doc/flameshot-fast/README.md"
 install -Dm644 LICENSE              "$STAGE/usr/share/doc/flameshot-fast/copyright"
 
 # shared library dependencies
