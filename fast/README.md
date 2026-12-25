@@ -52,7 +52,7 @@ Or see [docs/INSTALL.md](docs/INSTALL.md): a `.deb` (`fast/packaging/build-deb.s
 
    `screenCastRestoreToken` is written by Flameshot itself; do not edit it.
    To try it without touching your real config, point `XDG_CONFIG_HOME` at a
-   temp directory (see [../TODO_FOR_HARSH.md](../TODO_FOR_HARSH.md) for the exact
+   temp directory (see [docs/TODO_FOR_HARSH.md](docs/TODO_FOR_HARSH.md) for the exact
    first-run steps).
 
 4. One-time setup (needs you): a normal capture **never** opens the permission
@@ -178,7 +178,7 @@ changes nothing. Then rebuild and rerun `fast/scripts/test.sh`.
 
 ## UX audit (24 December 2026)
 
-[../docs/ux-audit-2026-12-24.md](../docs/ux-audit-2026-12-24.md) reviews the installer, setup and command line. Until
+[docs/ux-audit-2026-12-24.md](docs/ux-audit-2026-12-24.md) reviews the installer, setup and command line. Until
 they are fixed: setup stops with a `SyntaxError` on an account that has no custom shortcuts yet, and
 `flameshot-fast-setup --undo` restores the whole old `flameshot.ini`, dropping settings changed since.
 
