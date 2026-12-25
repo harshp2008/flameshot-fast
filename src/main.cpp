@@ -20,7 +20,7 @@
 #include "utils/filenamehandler.h"
 #include "utils/pathinfo.h"
 #include "utils/valuehandler.h"
-#include "widgets/colorpicker/colorpicker.h"
+#include "widgets/colorpicker/colorpickerflow.h"
 
 #if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 #include "core/flameshotdbusadapter.h"

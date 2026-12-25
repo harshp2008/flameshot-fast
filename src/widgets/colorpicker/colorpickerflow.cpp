@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "colorpicker.h"
+#include "colorpickerflow.h"
 #include "colorpickeroverlay.h"
 #include "colorpickerwindow.h"
 #include "utils/abstractlogger.h"
