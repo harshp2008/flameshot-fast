@@ -260,7 +260,6 @@ def undo(a):
         gs("set", S, "custom-keybindings", str(paths))
     if "gnome_screenshot_binding" in backup:
         gs("set", "org.gnome.shell.keybindings", "screenshot", backup["gnome_screenshot_binding"])
-    ini = a.config_dir and os.path.join(a.config_dir, "flameshot.ini")
     if backup.get("ini_backup"):
         shutil.copy(backup["ini_backup"], backup["ini_backup"][: -len(".before-flameshot-fast")])
     elif backup.get("ini_created") and os.path.exists(backup["ini_created"]):
