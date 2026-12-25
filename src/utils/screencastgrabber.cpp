@@ -8,9 +8,8 @@
 #include <cstring>
 
 #ifdef FLAMESHOT_HAVE_PIPEWIRE
-#include "request.h"
+#include "screencastportal.h"
 
-#include <QDBusArgument>
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusObjectPath>
@@ -19,7 +18,6 @@
 #include <QEventLoop>
 #include <QSocketNotifier>
 #include <QTimer>
-#include <QUuid>
 #include <QVariantMap>
 #include <fcntl.h>
 #include <memory>
@@ -169,179 +167,6 @@ ScreenCastGrabber::Result ScreenCastGrabber::grab(const QList<QRect>&,
 #else // FLAMESHOT_HAVE_PIPEWIRE
 
 namespace {
-
-const QString kService = QStringLiteral("org.freedesktop.portal.Desktop");
-const QString kPath = QStringLiteral("/org/freedesktop/portal/desktop");
-const QString kScreenCast = QStringLiteral("org.freedesktop.portal.ScreenCast");
-
-QString newToken()
-{
-    return QUuid::createUuid().toString(QUuid::Id128);
-}
-
-struct PortalResponse
-{
-    QVariantMap results;
-    QString error;
-    bool ok() const { return error.isEmpty(); }
-};
-
-/// Calls a portal method that answers through a Request/Response signal.
-/// The Response listener is installed before the call (no race).
-PortalResponse callRequest(const QString& method,
-                           const QList<QVariant>& args,
-                           QVariantMap options,
-                           int timeoutMs)
-{
-    PortalResponse out;
-    const QString token = newToken();
-    options.insert(QStringLiteral("handle_token"), token);
-    const QString expectedPath =
-      QStringLiteral("/org/freedesktop/portal/desktop/request/") +
-      QDBusConnection::sessionBus().baseService().remove(':').replace('.',
-                                                                      '_') +
-      QLatin1Char('/') + token;
-
-    OrgFreedesktopPortalRequestInterface request(
-      kService, expectedPath, QDBusConnection::sessionBus());
-
-    QEventLoop loop;
-    bool answered = false;
-    uint code = 2;
-    QVariantMap results;
-    QObject::connect(&request,
-                     &org::freedesktop::portal::Request::Response,
-                     &loop,
-                     [&](uint c, const QVariantMap& r) {
-                         answered = true;
-                         code = c;
-                         results = r;
-                         loop.quit();
-                     });
-    bool timedOut = false;
-    QTimer timer;
-    timer.setSingleShot(true);
-    QObject::connect(&timer, &QTimer::timeout, &loop, [&]() {
-        timedOut = true;
-        loop.quit();
-    });
-
-    QDBusMessage msg =
-      QDBusMessage::createMethodCall(kService, kPath, kScreenCast, method);
-    QList<QVariant> all = args;
-    all.append(options);
-    msg.setArguments(all);
-    const QDBusMessage reply =
-      QDBusConnection::sessionBus().call(msg, QDBus::Block, timeoutMs);
-    if (reply.type() == QDBusMessage::ErrorMessage) {
-        out.error = QObject::tr("ScreenCast %1 failed: %2")
-                      .arg(method, reply.errorMessage());
-        return out;
-    }
-    if (!reply.arguments().isEmpty() &&
-        reply.arguments().first().value<QDBusObjectPath>().path() !=
-          expectedPath) {
-        out.error =
-          QObject::tr("ScreenCast %1: unexpected request handle").arg(method);
-        return out;
-    }
-
-    timer.start(timeoutMs);
-    loop.exec();
-    timer.stop();
-
-    if (timedOut && !answered) {
-        request.Close().waitForFinished();
-        out.error = QObject::tr("ScreenCast %1 timed out after %2 ms")
-                      .arg(method)
-                      .arg(timeoutMs);
-    } else if (code == 1) {
-        out.error =
-          QObject::tr("ScreenCast %1 cancelled by the user").arg(method);
-    } else if (code != 0) {
-        out.error = QObject::tr("ScreenCast %1 ended with response code %2")
-                      .arg(method)
-                      .arg(code);
-    } else {
-        out.results = results;
-    }
-    return out;
-}
-
-/// Closes the portal session on every path out of grab().
-struct SessionGuard
-{
-    QString handle;
-    void close()
-    {
-        if (handle.isEmpty()) {
-            return;
-        }
-        QDBusMessage m = QDBusMessage::createMethodCall(
-          kService,
-          handle,
-          QStringLiteral("org.freedesktop.portal.Session"),
-          QStringLiteral("Close"));
-        QDBusConnection::sessionBus().call(m, QDBus::Block, 500);
-        handle.clear();
-    }
-    ~SessionGuard() { close(); }
-};
-
-bool readPair(const QVariant& v, int& a, int& b)
-{
-    const QDBusArgument arg = v.value<QDBusArgument>();
-    if (arg.currentType() != QDBusArgument::StructureType) {
-        return false;
-    }
-    arg.beginStructure();
-    arg >> a >> b;
-    arg.endStructure();
-    return true;
-}
-
-QList<ScreenCastStream> parseStreams(const QVariant& streamsVariant)
-{
-    QList<ScreenCastStream> out;
-    const QDBusArgument arg = streamsVariant.value<QDBusArgument>();
-    if (arg.currentType() != QDBusArgument::ArrayType) {
-        return out;
-    }
-    arg.beginArray();
-    while (!arg.atEnd()) {
-        ScreenCastStream stream;
-        bool havePos = false;
-        bool haveSize = false;
-        arg.beginStructure();
-        arg >> stream.nodeId;
-        arg.beginMap();
-        while (!arg.atEnd()) {
-            QString key;
-            QDBusVariant value;
-            arg.beginMapEntry();
-            arg >> key >> value;
-            arg.endMapEntry();
-            int a = 0;
-            int b = 0;
-            if (key == QLatin1String("position") &&
-                readPair(value.variant(), a, b)) {
-                stream.position = QPoint(a, b);
-                havePos = true;
-            } else if (key == QLatin1String("size") &&
-                       readPair(value.variant(), a, b)) {
-                stream.size = QSize(a, b);
-                haveSize = true;
-            }
-        }
-        arg.endMap();
-        arg.endStructure();
-        if (havePos && haveSize) {
-            out.append(stream);
-        }
-    }
-    arg.endArray();
-    return out;
-}
 
 /// Reads the first frame of several PipeWire nodes. Runs the PipeWire loop
 /// inside the calling (Qt) thread through a QSocketNotifier, so no thread or
@@ -723,6 +548,8 @@ private:
 };
 
 } // namespace
+
+using namespace ScreenCastPortal;
 
 ScreenCastGrabber::Result ScreenCastGrabber::grab(
   const QList<QRect>& screenGeometries,

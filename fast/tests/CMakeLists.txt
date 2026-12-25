@@ -16,6 +16,8 @@ set(SRC ${CMAKE_CURRENT_LIST_DIR}/../../src/utils)
 add_library(screencast_under_test STATIC
     ${SRC}/screencastgrabber.cpp
     ${SRC}/screencastgrabber.h
+    ${SRC}/screencastportal.cpp
+    ${SRC}/screencastportal.h
     ${SRC}/request.cpp
     ${SRC}/request.h
     ${SRC}/colornames.cpp
