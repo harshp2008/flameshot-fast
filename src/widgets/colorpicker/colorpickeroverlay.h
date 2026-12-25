@@ -25,7 +25,6 @@ public:
     QColor colorAt(const QPointF& p) const;
     /// Moves the probe without a mouse (used by tests)
     void setProbe(const QPointF& p);
-    QPointF probe() const { return m_pos; }
 
 signals:
     void picked(const QColor& color);
