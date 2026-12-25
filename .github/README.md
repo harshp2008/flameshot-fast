@@ -154,7 +154,10 @@ monitor under the pointer is shown, as with `gui` (it uses the same fast capture
 Both are listed in the help overlay and can be rebound in Settings -> Shortcuts
 (`TYPE_COPY_TEXT`, `TYPE_GRAB_COLOR`).
 
-## Install (user level, no sudo)
+## Developer install (user level, no sudo)
+
+For working on the fork; to just use it, follow [Install](#install) above. This
+is a second script also called `install.sh`, and it sets different shortcuts.
 
 ```bash
 fast/scripts/install.sh --build --shortcuts
