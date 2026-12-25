@@ -14,7 +14,6 @@ Runs on a PRIVATE session bus only (DBUS_SESSION_BUS_ADDRESS). Behaviour:
 import os
 import socket
 import struct
-import sys
 import zlib
 
 import gi
