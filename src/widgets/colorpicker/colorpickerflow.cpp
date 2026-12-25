@@ -6,8 +6,8 @@
 #include "utils/abstractlogger.h"
 #include "utils/colornames.h"
 #include "utils/confighandler.h"
-#include "utils/desktopinfo.h"
 #include "utils/desktophandoff.h"
+#include "utils/desktopinfo.h"
 #include "utils/screengrabber.h"
 
 #include <QApplication>
@@ -38,7 +38,8 @@ public:
         const bool windowWasOpen = m_window.isVisible();
         if (windowWasOpen) {
             m_window.hide();
-            DesktopHandoff::pause(350); // let the compositor repaint before the grab
+            DesktopHandoff::pause(
+              350); // let the compositor repaint before the grab
         }
         ScreenGrabber grabber;
         bool ok = true;
@@ -86,8 +87,8 @@ public:
         m_overlay->activateWindow();
         m_overlay->raise();
         m_overlay->setFocus(Qt::ActiveWindowFocusReason);
-        m_overlay->setProbe(QPointF(m_overlay->width() / 2.0,
-                                    m_overlay->height() / 2.0));
+        m_overlay->setProbe(
+          QPointF(m_overlay->width() / 2.0, m_overlay->height() / 2.0));
         return true;
     }
 
@@ -108,11 +109,10 @@ public:
             onPicked(c);
             QCoreApplication::processEvents();
             m_window.grab().save(dir + "/window.png");
-            QTextStream(stdout)
-              << "hex=" << m_window.rowValue("hex")
-              << " rgb=" << m_window.rowValue("rgb")
-              << " hsl=" << m_window.rowValue("hsl")
-              << " hsv=" << m_window.rowValue("hsv") << "\n";
+            QTextStream(stdout) << "hex=" << m_window.rowValue("hex")
+                                << " rgb=" << m_window.rowValue("rgb")
+                                << " hsl=" << m_window.rowValue("hsl")
+                                << " hsv=" << m_window.rowValue("hsv") << "\n";
             qApp->exit(0);
         });
     }
@@ -167,10 +167,10 @@ int runColorPicker()
         const QStringList xy =
           QString::fromLocal8Bit(qgetenv("FLAMESHOT_COLORPICKER_AT"))
             .split(',');
-        flow.runScripted(
-          QString::fromLocal8Bit(dump),
-          xy.size() == 2 ? QPointF(xy[0].toDouble(), xy[1].toDouble())
-                         : QPointF(100, 100));
+        flow.runScripted(QString::fromLocal8Bit(dump),
+                         xy.size() == 2
+                           ? QPointF(xy[0].toDouble(), xy[1].toDouble())
+                           : QPointF(100, 100));
     } else if (!flow.startPicking()) {
         return 1;
     }

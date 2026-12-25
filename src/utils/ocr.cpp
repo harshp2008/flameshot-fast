@@ -88,7 +88,8 @@ QString Ocr::recognizeWithNotification(const QPixmap& image,
     }
     notification.sendMessage(
       preview, QObject::tr("Text Copied!"), QString(), 6000);
-    DesktopHandoff::pause(150); // let the asynchronous D-Bus call leave before we exit
+    DesktopHandoff::pause(
+      150); // let the asynchronous D-Bus call leave before we exit
     AbstractLogger::info(AbstractLogger::Stderr | AbstractLogger::LogFile)
       << QObject::tr("OCR text copied to clipboard (%1 characters)")
            .arg(text.size());

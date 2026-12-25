@@ -204,10 +204,10 @@ void PwCapture::teardown()
 }
 
 void PwCapture::onCoreError(void* data,
-                        uint32_t id,
-                        int seq,
-                        int res,
-                        const char* message)
+                            uint32_t id,
+                            int seq,
+                            int res,
+                            const char* message)
 {
     Q_UNUSED(seq)
     auto* self = static_cast<PwCapture*>(data);
@@ -227,9 +227,9 @@ void PwCapture::onCoreError(void* data,
 }
 
 void PwCapture::onStateChanged(void* data,
-                           pw_stream_state,
-                           pw_stream_state state,
-                           const char* error)
+                               pw_stream_state,
+                               pw_stream_state state,
+                               const char* error)
 {
     auto* slot = static_cast<Slot*>(data);
     if (state == PW_STREAM_STATE_ERROR) {
@@ -339,11 +339,10 @@ void PwCapture::takeFrame(Slot& slot, const spa_buffer* buf)
       static_cast<const uchar*>(d.data) + offset,
       qint64(d.maxsize) - offset);
     if (img.isNull()) {
-        slot.fail(
-          QObject::tr("Inconsistent frame buffer (%1x%2, stride %3)")
-            .arg(size.width())
-            .arg(size.height())
-            .arg(stride));
+        slot.fail(QObject::tr("Inconsistent frame buffer (%1x%2, stride %3)")
+                    .arg(size.width())
+                    .arg(size.height())
+                    .arg(stride));
         return;
     }
     slot.image = img;

@@ -5,10 +5,10 @@
 #include "core/flameshotdaemon.h"
 #include "utils/abstractlogger.h"
 #include "utils/confighandler.h"
+#include "utils/desktophandoff.h"
 #include "utils/desktopinfo.h"
 #include "utils/filenamehandler.h"
 #include "utils/globalvalues.h"
-#include "utils/desktophandoff.h"
 #include "utils/systemnotification.h"
 
 #include <QByteArray>

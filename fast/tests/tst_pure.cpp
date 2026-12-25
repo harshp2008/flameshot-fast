@@ -217,9 +217,11 @@ void TstPure::colorFormats()
     QCOMPARE(ColorNames::format(c, "RGB"), ColorNames::rgb(c));
     QCOMPARE(ColorNames::format(c, "nonsense"), ColorNames::hex(c));
     // grays have no hue: it must be printed as 0, not -1
-    QCOMPARE(ColorNames::hsl(QColor(128, 128, 128)), QString("hsl(0, 0%, 50%)"));
+    QCOMPARE(ColorNames::hsl(QColor(128, 128, 128)),
+             QString("hsl(0, 0%, 50%)"));
     QCOMPARE(ColorNames::hsv(QColor(0, 0, 0)), QString("hsv(0, 0%, 0%)"));
-    QCOMPARE(ColorNames::hsv(QColor(156, 182, 135)), QString("hsv(93, 26%, 71%)"));
+    QCOMPARE(ColorNames::hsv(QColor(156, 182, 135)),
+             QString("hsv(93, 26%, 71%)"));
 }
 
 void TstPure::colorNames()
@@ -252,7 +254,8 @@ void TstPure::colorHistory()
         h.add(QColor("#111111"));
         h.add(QColor("#222222"));
         h.add(QColor("#111111")); // moves to the front, no duplicate
-        QCOMPARE(h.colors(), QList<QColor>({ QColor("#111111"), QColor("#222222") }));
+        QCOMPARE(h.colors(),
+                 QList<QColor>({ QColor("#111111"), QColor("#222222") }));
     }
     {
         ColorNames::History h(path); // persisted

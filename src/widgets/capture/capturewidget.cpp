@@ -681,7 +681,8 @@ void CaptureWidget::closeEvent(QCloseEvent* event)
                     return;
                 }
             }
-            if (!ocrText.isEmpty() && DesktopHandoff::copyTextPersistent(ocrText)) {
+            if (!ocrText.isEmpty() &&
+                DesktopHandoff::copyTextPersistent(ocrText)) {
                 // wl-copy now owns the clipboard and outlives this process
                 m_clipboardWorkaroundDone = false;
                 event->accept();

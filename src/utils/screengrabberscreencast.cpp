@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2017-2019 Alejandro Sirgo Rica & Contributors
 
-// The fork's part of ScreenGrabber: deciding when to use the ScreenCast backend,
-// which monitor the pointer is on, and keeping the portal's restore tokens.
-// Kept out of screengrabber.cpp so that file stays close to upstream.
+// The fork's part of ScreenGrabber: deciding when to use the ScreenCast
+// backend, which monitor the pointer is on, and keeping the portal's restore
+// tokens. Kept out of screengrabber.cpp so that file stays close to upstream.
 
 #include "screengrabber.h"
 #include "utils/abstractlogger.h"

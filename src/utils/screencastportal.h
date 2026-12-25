@@ -17,9 +17,11 @@
 
 namespace ScreenCastPortal {
 
-inline const QString kService = QStringLiteral("org.freedesktop.portal.Desktop");
+inline const QString kService =
+  QStringLiteral("org.freedesktop.portal.Desktop");
 inline const QString kPath = QStringLiteral("/org/freedesktop/portal/desktop");
-inline const QString kScreenCast = QStringLiteral("org.freedesktop.portal.ScreenCast");
+inline const QString kScreenCast =
+  QStringLiteral("org.freedesktop.portal.ScreenCast");
 
 /// A fresh random token for portal request and session handles.
 QString newToken();
