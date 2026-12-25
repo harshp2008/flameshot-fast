@@ -65,6 +65,7 @@ void raiseAboveMenuBar(QWidget* widget)
 #include "core/qguiappcurrentscreen.h"
 #include "utils/abstractlogger.h"
 #include "utils/confighandler.h"
+#include "utils/desktophandoff.h"
 #include "utils/ocr.h"
 #include "utils/screengrabber.h"
 #include "utils/screenshotsaver.h"
@@ -513,7 +514,7 @@ void Flameshot::exportCapture(const QPixmap& capture,
     if (tasks & CR::COPY) {
         if (tasks & CR::OCR) {
             const QString text = Ocr::recognizeWithNotification(capture);
-            if (!text.isEmpty() && !Ocr::copyTextPersistent(text)) {
+            if (!text.isEmpty() && !DesktopHandoff::copyTextPersistent(text)) {
                 FlameshotDaemon::copyToClipboard(text);
             }
         } else {

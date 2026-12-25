@@ -16,6 +16,7 @@
 #include "core/qguiappcurrentscreen.h"
 #include "tools/copy/copytool.h"
 #include "utils/abstractlogger.h"
+#include "utils/desktophandoff.h"
 #include "utils/ocr.h"
 #include "utils/screengrabber.h"
 #include "utils/screenshotsaver.h"
@@ -680,7 +681,7 @@ void CaptureWidget::closeEvent(QCloseEvent* event)
                     return;
                 }
             }
-            if (!ocrText.isEmpty() && Ocr::copyTextPersistent(ocrText)) {
+            if (!ocrText.isEmpty() && DesktopHandoff::copyTextPersistent(ocrText)) {
                 // wl-copy now owns the clipboard and outlives this process
                 m_clipboardWorkaroundDone = false;
                 event->accept();

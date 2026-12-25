@@ -7,7 +7,7 @@
 #include "utils/colornames.h"
 #include "utils/confighandler.h"
 #include "utils/desktopinfo.h"
-#include "utils/ocr.h"
+#include "utils/desktophandoff.h"
 #include "utils/screengrabber.h"
 
 #include <QApplication>
@@ -38,7 +38,7 @@ public:
         const bool windowWasOpen = m_window.isVisible();
         if (windowWasOpen) {
             m_window.hide();
-            Ocr::pause(350); // let the compositor repaint before the grab
+            DesktopHandoff::pause(350); // let the compositor repaint before the grab
         }
         ScreenGrabber grabber;
         bool ok = true;
@@ -124,7 +124,7 @@ private:
         m_history.add(color);
         const QString text =
           ColorNames::format(color, ConfigHandler().colorPickerFormat());
-        if (!Ocr::copyTextPersistent(text)) {
+        if (!DesktopHandoff::copyTextPersistent(text)) {
             QApplication::clipboard()->setText(text);
         }
         m_window.rebuildHistory();

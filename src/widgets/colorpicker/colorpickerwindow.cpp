@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "colorpickerwindow.h"
-#include "utils/ocr.h"
+#include "utils/desktophandoff.h"
 
 #include <QApplication>
 #include <QClipboard>
@@ -273,7 +273,7 @@ QString ColorPickerWindow::rowValue(const QString& name) const
 
 void ColorPickerWindow::copyText(const QString& text)
 {
-    if (!Ocr::copyTextPersistent(text)) {
+    if (!DesktopHandoff::copyTextPersistent(text)) {
         QApplication::clipboard()->setText(text);
     }
     showBanner(tr("Copied to clipboard"));

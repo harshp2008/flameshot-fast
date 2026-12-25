@@ -21,6 +21,7 @@ target_sources(
           valuehandler.cpp
           screenshotsaver.cpp
           ocr.cpp
+          desktophandoff.cpp
           globalvalues.cpp
           desktopfileparse.cpp
           desktopinfo.cpp
